@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Expense Tracker</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header><h1>Expense Tracker</h1><div class="muted">Simple project for B.Tech demo</div></header>
+
+    <div class="card">
+      <form id="expense-form">
+        <div>
+          <label>Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div>
+          <label>Amount (₹)</label>
+          <input type="number" step="0.01" min="0" id="amount" required>
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="category">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Groceries</option>
+            <option>Utilities</option>
+            <option>Entertainment</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div>
+          <label>Note</label>
+          <input id="note" placeholder="optional">
+        </div>
+        <div class="controls">
+          <button id="add-btn" type="submit">Add Expense</button>
+          <button id="update-btn" type="button" style="display:none">Update</button>
+          <button id="clear-btn" type="button">Clear All</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card summary">
+      <div class="tile">
+        <div class="small">Total (visible)</div>
+        <div id="total" style="font-size:20px;font-weight:600">₹0.00</div>
+      </div>
+      <div class="tile">
+        <div class="small">Expenses Count</div>
+        <div id="count" style="font-size:20px;font-weight:600">0</div>
+      </div>
+      <div class="tile">
+        <div class="small">Actions</div>
+        <div class="right">
+          <button id="export-csv">Export CSV</button>
+          <button id="seed-data">Seed Demo Data</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        <div><label>From</label><input type="date" id="from"></div>
+        <div><label>To</label><input type="date" id="to"></div>
+        <div><label>Category</label>
+          <select id="filter-cat">
+            <option value="">All</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Groceries</option>
+            <option>Utilities</option>
+            <option>Entertainment</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div style="margin-top:22px">
+          <button id="apply-filter">Apply</button>
+          <button id="reset-filter">Reset</button>
+        </div>
+      </div>
+
+      <table id="expenses-table">
+        <thead>
+          <tr><th>Date</th><th>Category</th><th>Note</th><th>Amount (₹)</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0">Category Breakdown</h3>
+      <table id="breakdown">
+        <thead><tr><th>Category</th><th>Total (₹)</th><th>%</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <footer style="margin-top:18px;text-align:center;color:#666">
+      Save this file and open it in a browser. Data stored in browser localStorage.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
